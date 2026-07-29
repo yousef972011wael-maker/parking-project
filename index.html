@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام إدارة مواقف الكومباوند | Compound Parking Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==================== LANDING PAGE ==================== -->
+  <div id="landingPage" class="page active">
+    <header class="landing-nav">
+      <div class="landing-nav-inner">
+        <div class="landing-logo">
+          <i class="fas fa-parking"></i>
+          <span data-i18n="systemName">نظام إدارة مواقف الكومباوند</span>
+        </div>
+        <div class="landing-nav-actions">
+          <button class="lang-btn" onclick="toggleLanguage()">
+            <i class="fas fa-globe"></i>
+            <span id="landingLangLabel">English</span>
+          </button>
+          <button class="btn btn-primary" onclick="showSignIn()">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-i18n="enterAccount">دخول لحسابك</span>
+          </button>
+          <button class="btn btn-outline" onclick="showAdminLogin()" style="border-color:var(--primary);color:var(--primary);">
+            <i class="fas fa-shield-alt"></i>
+            <span data-i18n="adminPanel">لوحة التحكم</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="landing-hero">
+      <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge" data-i18n="heroBadge">نظام متكامل لإدارة المواقف</div>
+        <h1 class="hero-title" data-i18n="heroTitle">أفضل حل لإدارة مواقف الكومباوند</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">نظام احترافي لإدارة الاشتراكات، متابعة العملاء، وتحصيل الإيرادات اليومية بكل سهولة وأمان</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="showSignIn()">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-i18n="enterAccount">دخول لحسابك</span>
+          </button>
+          <button class="btn btn-outline btn-lg btn-white" onclick="showAdminLogin()">
+            <i class="fas fa-shield-alt"></i>
+            <span data-i18n="adminPanel">لوحة التحكم</span>
+          </button>
+          <a href="#packagesSection" class="btn btn-outline btn-lg btn-white">
+            <i class="fas fa-box"></i>
+            <span data-i18n="viewPackages">عرض الباقات</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-i18n="clientsCount">+50</span>
+            <span class="hero-stat-label" data-i18n="clientsTrust">عميل يثق بنا</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">24/7</span>
+            <span class="hero-stat-label" data-i18n="support247">دعم فني</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num"><i class="fas fa-shield-alt"></i></span>
+            <span class="hero-stat-label" data-i18n="secureSystem">نظام آمن</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="packagesSection">
+      <div class="section-label" data-i18n="ourPackages">باقاتنا</div>
+      <h2 class="section-title" data-i18n="choosePackage">اختر الباقة المناسبة لك</h2>
+      <p class="section-desc" data-i18n="packagesDesc">باقات مرنة تناسب احتياجاتك مع أفضل الأسعار</p>
+      <div class="packages-grid">
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h3 data-i18n="monthly">شهري</h3>
+            <p class="package-subtitle" data-i18n="monthlyDesc">30 يوم موقف</p>
+          </div>
+          <div class="package-price">
+            <span class="price">300</span>
+            <span class="currency">EGP</span>
+          </div>
+          <ul class="package-features">
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="oneVehicle">مركبة واحدة</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="247Access">دخول 24/7</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="security">حراسة أمنية</span></li>
+          </ul>
+        </div>
+        <div class="package-card popular">
+          <div class="package-badge" data-i18n="bestValue">الأفضل قيمة</div>
+          <div class="package-header">
+            <div class="package-icon"><i class="fas fa-calendar-week"></i></div>
+            <h3 data-i18n="threeMonths">3 أشهر</h3>
+            <p class="package-subtitle" data-i18n="threeMonthsDesc">90 يوم موقف</p>
+          </div>
+          <div class="package-price">
+            <span class="price">800</span>
+            <span class="currency">EGP</span>
+          </div>
+          <ul class="package-features">
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="oneVehicle">مركبة واحدة</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="247Access">دخول 24/7</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="security">حراسة أمنية</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="save">وفر 100 ج.م</span></li>
+          </ul>
+        </div>
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-icon"><i class="fas fa-calendar-check"></i></div>
+            <h3 data-i18n="sixMonths">6 أشهر</h3>
+            <p class="package-subtitle" data-i18n="sixMonthsDesc">180 يوم موقف</p>
+          </div>
+          <div class="package-price">
+            <span class="price">1500</span>
+            <span class="currency">EGP</span>
+          </div>
+          <ul class="package-features">
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="oneVehicle">مركبة واحدة</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="247Access">دخول 24/7</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="security">حراسة أمنية</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="save2">وفر 300 ج.م</span></li>
+          </ul>
+        </div>
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-icon"><i class="fas fa-calendar-star"></i></div>
+            <h3 data-i18n="yearly">سنوي</h3>
+            <p class="package-subtitle" data-i18n="yearlyDesc">365 يوم موقف</p>
+          </div>
+          <div class="package-price">
+            <span class="price">2800</span>
+            <span class="currency">EGP</span>
+          </div>
+          <ul class="package-features">
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="oneVehicle">مركبة واحدة</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="247Access">دخول 24/7</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="security">حراسة أمنية</span></li>
+            <li><i class="fas fa-check-circle"></i> <span data-i18n="save3">وفر 800 ج.م</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section landing-section-alt">
+      <div class="section-label" data-i18n="howItWorks">كيف تعمل</div>
+      <h2 class="section-title" data-i18n="howItWorksTitle">ثلاث خطوات للبدء</h2>
+      <p class="section-desc" data-i18n="howItWorksDesc">عملية بسيطة وسريعة لبدء استخدام النظام</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon"><i class="fas fa-phone-alt"></i></div>
+          <h4 data-i18n="step1Title">اشترك معنا</h4>
+          <p data-i18n="step1Desc">تواصل مع خدمة العملاء واختر باقتك</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-arrow-left"></i></div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon"><i class="fas fa-id-card"></i></div>
+          <h4 data-i18n="step2Title">استلم بيانات الدخول</h4>
+          <p data-i18n="step2Desc">سيتم تزويدك برقم مستخدم وكلمة سر خاصة بك</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-arrow-left"></i></div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon"><i class="fas fa-laptop"></i></div>
+          <h4 data-i18n="step3Title">ادر موقفك بكل سهولة</h4>
+          <p data-i18n="step3Desc">سجل دخولك وتابع اشتراكك وبياناتك</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fas fa-headset"></i></div>
+        <div class="contact-info">
+          <h3 data-i18n="contactTitle">خدمة العملاء</h3>
+          <p data-i18n="contactDesc">للاشتراك أو التجديد أو أي استفسار، يرجى التواصل معنا:</p>
+          <div class="contact-phone">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:01551096854">01551096854</a>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-lg" onclick="showSignIn()">
+              <i class="fas fa-sign-in-alt"></i>
+              <span data-i18n="enterAccount">دخول لحسابك</span>
+            </button>
+            <button class="btn btn-outline btn-lg btn-white" onclick="showAdminLogin()">
+              <i class="fas fa-shield-alt"></i>
+              <span data-i18n="adminPanel">لوحة التحكم</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <i class="fas fa-parking"></i>
+          <span data-i18n="systemName">نظام إدارة مواقف الكومباوند</span>
+        </div>
+        <p class="footer-text" data-i18n="footerText">© 2026 جميع الحقوق محفوظة. Compound Parking Management System</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== SIGN IN PAGE ==================== -->
+  <div id="signInPage" class="page hidden">
+    <div class="signin-container">
+      <div class="signin-card">
+        <button class="signin-back" onclick="hideSignIn()" title="Back">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <div class="signin-header">
+          <div class="signin-logo"><i class="fas fa-parking"></i></div>
+          <h1 id="signinTitle">تسجيل الدخول</h1>
+          <p id="signinSubtitle">أدخل بيانات حسابك للدخول إلى النظام</p>
+        </div>
+        <form id="signinForm" class="signin-form" onsubmit="handleSignIn(event)">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> <span data-i18n="userId">User ID</span></label>
+            <input type="text" id="signinUserId" placeholder="User ID" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> <span data-i18n="password">Password</span></label>
+            <input type="password" id="signinPassword" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn btn-primary signin-btn">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-i18n="signIn">تسجيل الدخول</span>
+          </button>
+        </form>
+        <div id="signinError" class="signin-error hidden">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="signinErrorMsg"></span>
+        </div>
+        <p class="signin-footer-text">
+          <span data-i18n="noAccount">ليس لديك حساب؟</span>
+          <a href="tel:01551096854" data-i18n="contactToSubscribe">تواصل معنا للاشتراك</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLIENT APP ==================== -->
+  <div id="clientApp" class="hidden">
+    <header class="client-header">
+      <div class="client-header-inner">
+        <div class="client-logo">
+          <i class="fas fa-parking"></i>
+          <span data-i18n="systemName">نظام إدارة مواقف الكومباوند</span>
+        </div>
+        <div class="client-header-actions">
+          <button class="lang-btn" onclick="toggleLanguage()">
+            <i class="fas fa-globe"></i>
+            <span id="clientLangLabel">English</span>
+          </button>
+          <button class="btn btn-outline signout-btn" onclick="clientSignOut()">
+            <i class="fas fa-sign-out-alt"></i>
+            <span data-i18n="signOut">تسجيل الخروج</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="client-main">
+      <section id="clientDashboard" class="client-section active">
+        <div class="client-welcome">
+          <i class="fas fa-user-circle"></i>
+          <h2><span data-i18n="welcomeBack">مرحباً بعودتك</span>، <span id="clientWelcomeName"></span></h2>
+          <p data-i18n="clientDashboardDesc">هذه هي تفاصيل اشتراكك الحالي</p>
+        </div>
+
+        <div class="client-subscription-card">
+          <div class="sub-card-header">
+            <div class="sub-status" id="clientStatusBadge">
+              <span class="status-badge status-active"><i class="fas fa-check-circle"></i> <span data-i18n="active">نشط</span></span>
+            </div>
+            <h3 data-i18n="subDetails">تفاصيل الاشتراك</h3>
+          </div>
+          <div class="sub-card-body">
+            <div class="sub-info-grid">
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-id-card"></i> <span data-i18n="userIdCol">رقم المستخدم</span></span>
+                <span class="sub-value" id="clientDisplayUserId">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-user"></i> <span data-i18n="name">الاسم</span></span>
+                <span class="sub-value" id="clientDisplayName">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-car"></i> <span data-i18n="car">السيارة</span></span>
+                <span class="sub-value" id="clientDisplayCar">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-id-card"></i> <span data-i18n="license">رقم اللوحة</span></span>
+                <span class="sub-value" id="clientDisplayPlate">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-phone"></i> <span data-i18n="primaryPhone">الهاتف الأساسي</span></span>
+                <span class="sub-value" id="clientDisplayPhone1">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-phone-alt"></i> <span data-i18n="secondaryPhone">هاتف الطوارئ</span></span>
+                <span class="sub-value" id="clientDisplayPhone2">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-box"></i> <span data-i18n="package">الباقة</span></span>
+                <span class="sub-value" id="clientDisplayPackage">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-money-bill-wave"></i> <span data-i18n="amount">المبلغ</span></span>
+                <span class="sub-value" id="clientDisplayAmount">---</span>
+              </div>
+              <div class="sub-info-item">
+                <span class="sub-label"><i class="fas fa-calendar-check"></i> <span data-i18n="startDate">تاريخ البدء</span></span>
+                <span class="sub-value" id="clientDisplayStart">---</span>
+              </div>
+              <div class="sub-info-item highlight-item">
+                <span class="sub-label"><i class="fas fa-calendar-times"></i> <span data-i18n="expiry">تاريخ الانتهاء</span></span>
+                <span class="sub-value" id="clientDisplayExpiry">---</span>
+              </div>
+            </div>
+          </div>
+          <div class="sub-card-footer">
+            <p data-i18n="contactForRenew">للتجديد أو أي استفسار، يرجى التواصل مع خدمة العملاء: <strong>01551096854</strong></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== ADMIN APP ==================== -->
+  <div id="appContainer" class="hidden">
+    <header id="mainHeader">
+      <div class="header-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-logo">
+          <i class="fas fa-parking"></i>
+          <span id="headerTitle">نظام الإدارة</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="lang-btn" onclick="toggleLanguage()">
+          <i class="fas fa-globe"></i>
+          <span id="headerLangLabel">English</span>
+        </button>
+        <div class="header-user">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin</span>
+        </div>
+        <button class="btn btn-outline signout-btn" onclick="adminSignOut()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span data-i18n="signOut">تسجيل الخروج</span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home')"><i class="fas fa-chart-pie"></i> <span data-i18n="home">الرئيسية</span></a></li>
+        <li><a href="#" class="nav-link" data-page="addClient" onclick="showPage('addClient')"><i class="fas fa-user-plus"></i> <span data-i18n="addNewClient">إضافة عميل</span></a></li>
+        <li><a href="#" class="nav-link" data-page="clients" onclick="showPage('clients')"><i class="fas fa-users"></i> <span data-i18n="clients">العملاء</span></a></li>
+        <li><a href="#" class="nav-link" data-page="expired" onclick="showPage('expired')"><i class="fas fa-clock"></i> <span data-i18n="expiredSubs">منتهية</span></a></li>
+        <li><a href="#" class="nav-link" data-page="cashier" onclick="showPage('cashier')"><i class="fas fa-cash-register"></i> <span data-i18n="cashier">الكاشير</span></a></li>
+        <li><a href="#" class="nav-link" data-page="settings" onclick="showPage('settings')"><i class="fas fa-cog"></i> <span data-i18n="settings">الإعدادات</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="sidebar-contact"><i class="fas fa-phone-alt"></i> <span>01551096854</span></div>
+      </div>
+    </nav>
+
+    <main id="content">
+
+      <!-- ADMIN HOME -->
+      <section id="homePage" class="content-section active">
+        <div class="page-header">
+          <h1 data-i18n="adminWelcome">لوحة تحكم الإدارة</h1>
+          <p class="text-muted" data-i18n="adminSubtitle">إدارة النظام والعملاء والإيرادات</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon bg-blue"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="statTotalClients">0</span>
+              <span class="stat-label" data-i18n="totalClients">إجمالي العملاء</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-green"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="statActiveClients">0</span>
+              <span class="stat-label" data-i18n="activeClients">نشط</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-red"><i class="fas fa-exclamation-circle"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="statExpiredClients">0</span>
+              <span class="stat-label" data-i18n="expiredClients">منتهي</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-gold"><i class="fas fa-money-bill-wave"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="statTodayRevenue">0 EGP</span>
+              <span class="stat-label" data-i18n="todayRevenue">وارد اليوم</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN ADD CLIENT -->
+      <section id="addClientPage" class="content-section">
+        <div class="page-header">
+          <h1 data-i18n="addNewClientTitle">إضافة عميل جديد</h1>
+          <p class="text-muted" data-i18n="addNewClientSubtitle">تسجيل اشتراك موقف جديد</p>
+        </div>
+        <div class="form-card">
+          <form id="addClientForm" onsubmit="handleAddClient(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName" data-i18n="fullName">الاسم الكامل *</label>
+                <input type="text" id="clientName" required>
+              </div>
+              <div class="form-group">
+                <label for="carDetails" data-i18n="carDetails">نوع السيارة (الموديل) *</label>
+                <input type="text" id="carDetails" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="licensePlate" data-i18n="licensePlate">رقم اللوحة *</label>
+                <input type="text" id="licensePlate" required>
+              </div>
+              <div class="form-group">
+                <label for="primaryPhone" data-i18n="primaryPhone">رقم الهاتف الأساسي *</label>
+                <input type="tel" id="primaryPhone" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="secondaryPhone" data-i18n="secondaryPhone">هاتف آخر (للطوارئ)</label>
+                <input type="tel" id="secondaryPhone">
+              </div>
+              <div class="form-group">
+                <label for="clientPackage" data-i18n="subscriptionPackage">باقة الاشتراك *</label>
+                <select id="clientPackage" required onchange="updatePackageDetails()">
+                  <option value="" data-i18n="selectPackage">-- اختر الباقة --</option>
+                  <option value="monthly" data-i18n="monthlyOpt">شهري - 300 ج.م</option>
+                  <option value="3months" data-i18n="threeMonthsOpt">3 أشهر - 800 ج.م</option>
+                  <option value="6months" data-i18n="sixMonthsOpt">6 أشهر - 1500 ج.م</option>
+                  <option value="yearly" data-i18n="yearlyOpt">سنوي - 2800 ج.م</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label><span data-i18n="userIdGen">رقم المستخدم</span>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="generateUserId()">
+                    <i class="fas fa-sync-alt"></i> <span data-i18n="generateId">توليد رقم</span>
+                  </button>
+                </label>
+                <div class="input-with-icon">
+                  <i class="fas fa-id-card"></i>
+                  <input type="text" id="generatedUserId" readonly placeholder="اضغط للتوليد">
+                </div>
+              </div>
+              <div class="form-group">
+                <label><span data-i18n="autoExpiry">تاريخ الانتهاء (تلقائي)</span></label>
+                <div class="input-with-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                  <input type="text" id="expirationDate" readonly>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password" data-i18n="password">كلمة السر *</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-lock"></i>
+                  <input type="password" id="password" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword" data-i18n="confirmPassword">تأكيد كلمة السر *</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-lock"></i>
+                  <input type="password" id="confirmPassword" required>
+                </div>
+              </div>
+            </div>
+            <div id="passwordError" class="form-error hidden">
+              <i class="fas fa-exclamation-circle"></i>
+              <span data-i18n="passwordMismatch">كلمة السر غير متطابقة!</span>
+            </div>
+            <div class="form-row amount-row">
+              <div class="form-group">
+                <label data-i18n="amountPaid">المبلغ المدفوع</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-money-bill-wave"></i>
+                  <input type="text" id="amountPaid" readonly>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> <span data-i18n="saveClient">حفظ العميل</span>
+              </button>
+              <button type="reset" class="btn btn-secondary" onclick="resetClientForm()">
+                <i class="fas fa-undo"></i> <span data-i18n="reset">إعادة تعيين</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ADMIN CLIENTS -->
+      <section id="clientsPage" class="content-section">
+        <div class="page-header">
+          <h1 data-i18n="clientsTitle">إدارة العملاء</h1>
+          <p class="text-muted" data-i18n="clientsSubtitle">عرض وإدارة جميع العملاء المسجلين</p>
+        </div>
+        <div class="table-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="clientsSearch" placeholder="بحث..." oninput="renderClientsTable()">
+          </div>
+          <button class="btn btn-outline" onclick="checkExpiredSubscriptions()">
+            <i class="fas fa-sync-alt"></i> <span data-i18n="refreshStatus">تحديث الحالة</span>
+          </button>
+        </div>
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table id="clientsTable">
+              <thead>
+                <tr>
+                  <th data-i18n="no">#</th>
+                  <th data-i18n="name">الاسم</th>
+                  <th data-i18n="car">السيارة</th>
+                  <th data-i18n="phone">الهاتف</th>
+                  <th data-i18n="userIdCol">رقم المستخدم</th>
+                  <th data-i18n="package">الباقة</th>
+                  <th data-i18n="amount">المبلغ</th>
+                  <th data-i18n="expiry">الانتهاء</th>
+                  <th data-i18n="status">الحالة</th>
+                  <th data-i18n="actions">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="clientsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="noClientsMsg" class="empty-state hidden">
+            <i class="fas fa-users"></i>
+            <p data-i18n="noClients">لا يوجد عملاء مسجلين بعد.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN EXPIRED SUBSCRIPTIONS -->
+      <section id="expiredPage" class="content-section">
+        <div class="page-header">
+          <h1 data-i18n="expiredSubsTitle">الاشتراكات المنتهية</h1>
+          <p class="text-muted" data-i18n="expiredSubsSubtitle">عرض وإدارة الاشتراكات التي انتهت مدتها</p>
+        </div>
+        <div class="table-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="expiredSearch" placeholder="بحث باسم أو رقم مستخدم..." oninput="renderExpiredTable()">
+          </div>
+          <button class="btn btn-outline" onclick="checkExpiredSubscriptions()">
+            <i class="fas fa-sync-alt"></i> <span data-i18n="refreshStatus">تحديث</span>
+          </button>
+        </div>
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table id="expiredTable">
+              <thead>
+                <tr>
+                  <th data-i18n="no">#</th>
+                  <th data-i18n="name">الاسم</th>
+                  <th data-i18n="car">السيارة</th>
+                  <th data-i18n="phone">الهاتف</th>
+                  <th data-i18n="userIdCol">رقم المستخدم</th>
+                  <th data-i18n="package">الباقة</th>
+                  <th data-i18n="amount">المبلغ</th>
+                  <th data-i18n="expiry">انتهى في</th>
+                  <th data-i18n="actions">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="expiredTableBody"></tbody>
+            </table>
+          </div>
+          <div id="noExpiredMsg" class="empty-state">
+            <i class="fas fa-check-circle" style="color:var(--success);"></i>
+            <p data-i18n="noExpired">لا يوجد اشتراكات منتهية. كل العملاء نشطون!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN CASHIER -->
+      <section id="cashierPage" class="content-section">
+        <div class="page-header">
+          <h1 data-i18n="cashierTitle">الكاشير والإيرادات</h1>
+          <p class="text-muted" data-i18n="cashierSubtitle">تتبع الإيرادات اليومية</p>
+        </div>
+        <div class="revenue-summary">
+          <div class="summary-card">
+            <div class="summary-icon bg-green"><i class="fas fa-calendar-day"></i></div>
+            <div class="summary-info">
+              <span class="summary-label" data-i18n="todayDate">اليوم</span>
+              <span class="summary-value" id="todayDateDisplay"></span>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-icon bg-gold"><i class="fas fa-money-bill-wave"></i></div>
+            <div class="summary-info">
+              <span class="summary-label" data-i18n="totalRevenue">إجمالي إيرادات اليوم</span>
+              <span class="summary-value" id="todayTotalRevenue">0 EGP</span>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-icon bg-blue"><i class="fas fa-exchange-alt"></i></div>
+            <div class="summary-info">
+              <span class="summary-label" data-i18n="transactions">عدد المعاملات</span>
+              <span class="summary-value" id="todayTransactions">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table id="revenueTable">
+              <thead>
+                <tr>
+                  <th data-i18n="no">#</th>
+                  <th data-i18n="clientName">العميل</th>
+                  <th data-i18n="userIdCol">رقم المستخدم</th>
+                  <th data-i18n="package">الباقة</th>
+                  <th data-i18n="amount">المبلغ</th>
+                  <th data-i18n="date">التاريخ</th>
+                  <th data-i18n="type">النوع</th>
+                </tr>
+              </thead>
+              <tbody id="revenueTableBody"></tbody>
+            </table>
+          </div>
+          <div id="noRevenueMsg" class="empty-state hidden">
+            <i class="fas fa-receipt"></i>
+            <p data-i18n="noRevenue">لا يوجد معاملات اليوم.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN SETTINGS -->
+      <section id="settingsPage" class="content-section">
+        <div class="page-header">
+          <h1 data-i18n="settingsTitle">إعدادات النظام</h1>
+          <p class="text-muted" data-i18n="settingsSubtitle">تخصيص إعدادات النظام العامة</p>
+        </div>
+
+        <div class="form-card">
+          <h3 style="margin-bottom:20px;color:var(--gray-800);" data-i18n="generalSettings">الإعدادات العامة</h3>
+          <form id="settingsForm" onsubmit="handleSaveSettings(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="settingsContactPhone" data-i18n="contactPhone">رقم خدمة العملاء</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-phone"></i>
+                  <input type="text" id="settingsContactPhone" value="01551096854">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="settingsParkingName" data-i18n="parkingName">اسم الكومباوند</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-building"></i>
+                  <input type="text" id="settingsParkingName" value="Parking Compound">
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="settingsMonthlyPrice" data-i18n="monthlyPrice">سعر الاشتراك الشهري (EGP)</label>
+                <input type="number" id="settingsMonthlyPrice" value="300">
+              </div>
+              <div class="form-group">
+                <label for="settings3MonthPrice" data-i18n="threeMonthPrice">سعر 3 أشهر (EGP)</label>
+                <input type="number" id="settings3MonthPrice" value="800">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="settings6MonthPrice" data-i18n="sixMonthPrice">سعر 6 أشهر (EGP)</label>
+                <input type="number" id="settings6MonthPrice" value="1500">
+              </div>
+              <div class="form-group">
+                <label for="settingsYearlyPrice" data-i18n="yearlyPrice">سعر السنة (EGP)</label>
+                <input type="number" id="settingsYearlyPrice" value="2800">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> <span data-i18n="saveSettings">حفظ الإعدادات</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="form-card" style="margin-top:20px;">
+          <h3 style="margin-bottom:12px;color:var(--gray-800);" data-i18n="systemInfo">معلومات النظام</h3>
+          <div class="settings-info">
+            <p><strong>Total Revenue (All Time):</strong> <span id="settingsTotalRevenue">0 EGP</span></p>
+            <p><strong data-i18n="totalClients">Total Clients:</strong> <span id="settingsTotalClients">0</span></p>
+            <p><strong data-i18n="activeClients">Active:</strong> <span id="settingsActiveClients">0</span> | <strong data-i18n="expiredClients">Expired:</strong> <span id="settingsExpiredClients">0</span></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== EDIT CLIENT MODAL ==================== -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-header">
+        <h3 data-i18n="editClient">تعديل بيانات العميل</h3>
+        <button class="modal-close" onclick="closeEditModal()">&times;</button>
+      </div>
+      <form id="editClientForm" onsubmit="handleEditClient(event)">
+        <input type="hidden" id="editClientId">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editName"><span data-i18n="fullName">الاسم الكامل</span></label>
+            <input type="text" id="editName" required>
+          </div>
+          <div class="form-group">
+            <label for="editCar"><span data-i18n="carDetails">السيارة</span></label>
+            <input type="text" id="editCar" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPlate"><span data-i18n="licensePlate">رقم اللوحة</span></label>
+            <input type="text" id="editPlate" required>
+          </div>
+          <div class="form-group">
+            <label for="editPhone1"><span data-i18n="primaryPhone">الهاتف الأساسي</span></label>
+            <input type="tel" id="editPhone1" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPhone2"><span data-i18n="secondaryPhone">هاتف الطوارئ</span></label>
+            <input type="tel" id="editPhone2">
+          </div>
+          <div class="form-group">
+            <label for="editPackage"><span data-i18n="subscriptionPackage">الباقة</span></label>
+            <select id="editPackage" required onchange="updateEditExpiry()">
+              <option value="monthly" data-i18n="monthlyOpt">شهري - 300 ج.م</option>
+              <option value="3months" data-i18n="threeMonthsOpt">3 أشهر - 800 ج.م</option>
+              <option value="6months" data-i18n="sixMonthsOpt">6 أشهر - 1500 ج.م</option>
+              <option value="yearly" data-i18n="yearlyOpt">سنوي - 2800 ج.م</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPassword"><span data-i18n="password">كلمة السر</span></label>
+            <input type="text" id="editPassword" required>
+          </div>
+          <div class="form-group">
+            <label><span data-i18n="autoExpiry">تاريخ الانتهاء</span></label>
+            <input type="text" id="editExpiry" readonly>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> <span data-i18n="saveChanges">حفظ التغييرات</span></button>
+          <button type="button" class="btn btn-secondary" onclick="closeEditModal()"><span data-i18n="cancel">إلغاء</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== RENEW EXPIRED MODAL ==================== -->
+  <div id="renewExpiredModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 data-i18n="renewSubscription">تجديد الاشتراك</h3>
+        <button class="modal-close" onclick="closeRenewModal()">&times;</button>
+      </div>
+      <div id="renewClientInfo" style="margin-bottom:16px;"></div>
+      <form id="renewExpiredForm" onsubmit="handleRenewExpired(event)">
+        <input type="hidden" id="renewClientId">
+        <div class="form-group">
+          <label for="renewPackage"><span data-i18n="chooseRenewPackage">اختر مدة التجديد</span></label>
+          <select id="renewPackage" required onchange="updateRenewDetails()">
+            <option value="monthly" data-i18n="monthlyOpt">شهري - 300 ج.م</option>
+            <option value="3months" data-i18n="threeMonthsOpt">3 أشهر - 800 ج.م</option>
+            <option value="6months" data-i18n="sixMonthsOpt">6 أشهر - 1500 ج.م</option>
+            <option value="yearly" data-i18n="yearlyOpt">سنوي - 2800 ج.م</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><span data-i18n="newExpiryDate">تاريخ الانتهاء الجديد</span></label>
+          <input type="text" id="renewExpiryDisplay" readonly>
+        </div>
+        <div class="form-group">
+          <label><span data-i18n="amountToPay">المبلغ المطلوب</span></label>
+          <input type="text" id="renewAmountDisplay" readonly>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> <span data-i18n="confirmRenew">تأكيد التجديد</span></button>
+          <button type="button" class="btn btn-secondary" onclick="closeRenewModal()"><span data-i18n="cancel">إلغاء</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="adminLoginModal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-header">
+        <h3><i class="fas fa-shield-alt" style="color:var(--primary);"></i> <span data-i18n="adminPanel">لوحة التحكم</span></h3>
+        <button class="modal-close" onclick="closeAdminLogin()">&times;</button>
+      </div>
+      <p class="admin-login-desc" data-i18n="adminLoginDesc">يرجى إدخال كلمة سر الإدارة للدخول إلى لوحة التحكم</p>
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label for="adminPasswordInput"><i class="fas fa-lock" style="color:var(--primary);"></i> <span data-i18n="adminPassword">كلمة سر الإدارة</span></label>
+          <input type="password" id="adminPasswordInput" placeholder="Enter admin password" required autocomplete="off">
+        </div>
+        <div id="adminLoginError" class="form-error hidden">
+          <i class="fas fa-exclamation-circle"></i>
+          <span data-i18n="adminLoginError">كلمة السر غير صحيحة!</span>
+        </div>
+        <button type="submit" class="btn btn-primary signin-btn">
+          <i class="fas fa-sign-in-alt"></i> <span data-i18n="enterPanel">دخول إلى لوحة التحكم</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
